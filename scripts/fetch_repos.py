@@ -24,8 +24,8 @@ import urllib.request
 from datetime import datetime, timezone
 
 API = "https://api.github.com/search/repositories"
-PER_CATEGORY = 25
-PER_PAGE = 30
+PER_CATEGORY = 80
+PER_PAGE = 100
 UA = "git-what-scraper (+https://github.com/iDeStolen/git-what)"
 
 # category -> list of GitHub topics to search (we take the union of top results)
@@ -39,6 +39,7 @@ CATEGORIES = {
     "Privacy / Security": ["security", "privacy", "encryption", "pentest"],
     "Learning / Books": ["books", "tutorial", "education", "course"],
     "Automation / Scripts": ["automation", "scripts", "workflow", "bot"],
+    "Learning Coding": ["learn-to-code", "coding-tutorial", "programming-exercises", "algorithms"],
 }
 
 # Licenses that are clearly open / free to use & modify.
