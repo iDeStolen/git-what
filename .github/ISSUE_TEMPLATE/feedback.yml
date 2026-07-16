@@ -1,0 +1,29 @@
+name: Bug report / Site feedback
+description: Report a broken link, a wrong tier tag, or a problem with the Git What? site.
+title: "[feedback] <short summary>"
+labels: ["feedback"]
+body:
+  - type: dropdown
+    id: type
+    attributes:
+      label: What kind of feedback?
+      options:
+        - Broken or dead repo link
+        - Wrong tier (Free/Paid) tag
+        - Search/filter not working
+        - Suggest a new category
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: Details
+      description: Which tool/category? What did you expect, what happened?
+    validations:
+      required: true
+  - type: input
+    id: contact
+    attributes:
+      label: Your GitHub handle (optional)
+      placeholder: "@iDeStolen"

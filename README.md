@@ -8,7 +8,7 @@ The whole point, in Victor's words: *help people find free tools that make life 
 
 ## What's inside
 
-- **8 starter categories**: Games · Coding / Dev Tools · Apps · AI / ML · Research & Reference · Creative · Privacy / Security · Learning / Books
+- **9 starter categories**: Games · Coding / Dev Tools · Apps · AI / ML · Research & Reference · Creative · Privacy / Security · Learning / Books · Automation / Scripts
 - Each tool shows: **name, link, stars, tier, language, license, and a plain-English description of what it does.**
 - **Instant search** — type "game", "notes", "encryption" and filter live.
 - **Category buttons** for one-click browsing.

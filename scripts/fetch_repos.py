@@ -24,7 +24,7 @@ import urllib.request
 from datetime import datetime, timezone
 
 API = "https://api.github.com/search/repositories"
-PER_CATEGORY = 15
+PER_CATEGORY = 25
 PER_PAGE = 30
 UA = "git-what-scraper (+https://github.com/iDeStolen/git-what)"
 
@@ -38,6 +38,7 @@ CATEGORIES = {
     "Creative": ["design-tools", "audio", "image-processing", "writing"],
     "Privacy / Security": ["security", "privacy", "encryption", "pentest"],
     "Learning / Books": ["books", "tutorial", "education", "course"],
+    "Automation / Scripts": ["automation", "scripts", "workflow", "bot"],
 }
 
 # Licenses that are clearly open / free to use & modify.
@@ -80,6 +81,14 @@ def fetch(query, tries=5):
                 time.sleep(wait)
                 continue
             raise
+        except urllib.error.URLError as e:
+            # Transient network error (e.g. connection aborted). Retry.
+            last = e
+            wait = 10
+            print("    ! network error (" + str(e.reason) + "), waiting " +
+                  str(wait) + "s to retry '" + query + "'", file=sys.stderr)
+            time.sleep(wait)
+            continue
     raise last
 
 
