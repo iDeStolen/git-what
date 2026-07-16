@@ -24,8 +24,10 @@ import urllib.request
 from datetime import datetime, timezone
 
 API = "https://api.github.com/search/repositories"
-PER_CATEGORY = 80
+PER_CATEGORY = 100          # cap for the 9 main browse-tabs (kept scannable)
 PER_PAGE = 100
+LEARNING_CODING_CAP = 1000  # the mission tab: deep well of free coding resources
+LEARNING_CODING = "Learning Coding"
 UA = "git-what-scraper (+https://github.com/iDeStolen/git-what)"
 
 # category -> list of GitHub topics to search (we take the union of top results)
@@ -52,6 +54,14 @@ FREE_LICENSES = {
 
 # Keywords that hint a repo is commercial / paid even with a license.
 COMMERCIAL_HINTS = ("proprietary", "commercial", "paid", "license required")
+
+# Signals that a paid repo still offers a free tier / demo, so a newcomer
+# isn't blocked. We KEEP these in Learning Coding (tagged clearly).
+FREE_DEMO_HINTS = (
+    "free tier", "free demo", "free version", "freemium", "open core",
+    "community edition", "community edition", "trial", "free for",
+    "free plan", "free to use", "no cost",
+)
 
 
 def fetch(query, tries=5):
@@ -106,6 +116,10 @@ def infer_tier(license_info, description, topics):
     for hint in COMMERCIAL_HINTS:
         if hint in blob:
             return "Paid / Commercial"
+    # Paid but offers a free tier/demo -> keep, but tag it so the user knows.
+    for hint in FREE_DEMO_HINTS:
+        if hint in blob:
+            return "Paid / Commercial (free tier)"
     return "Paid / Commercial"
 
 
@@ -119,6 +133,7 @@ def main():
 
     for category, topics in CATEGORIES.items():
         print("[*] " + category + " ...", file=sys.stderr)
+        cap = LEARNING_CODING_CAP if category == LEARNING_CODING else PER_CATEGORY
         seen = {}
         for topic in topics:
             try:
@@ -134,6 +149,9 @@ def main():
                 lic = item.get("license")
                 tier = infer_tier(lic, item.get("description") or "",
                                   item.get("topics", []))
+                # Learning Coding rule: drop paid repos that offer NO free tier.
+                if category == LEARNING_CODING and tier == "Paid / Commercial":
+                    continue
                 seen[full] = {
                     "name": item["name"],
                     "full_name": full,
@@ -147,7 +165,7 @@ def main():
                     "category": category,
                 }
             time.sleep(2)  # be polite to the rate limit
-        top = sorted(seen.values(), key=lambda r: r["stars"], reverse=True)[:PER_CATEGORY]
+        top = sorted(seen.values(), key=lambda r: r["stars"], reverse=True)[:cap]
         results["categories"][category] = top
         print("    + " + str(len(top)) + " repos", file=sys.stderr)
 

@@ -8,7 +8,8 @@ The whole point, in Victor's words: *help people find free tools that make life 
 
 ## What's inside
 
-- **9 starter categories**: Games · Coding / Dev Tools · Apps · AI / ML · Research & Reference · Creative · Privacy / Security · Learning / Books · Automation / Scripts
+- **10 categories**: Games · Coding / Dev Tools · Apps · AI / ML · Research & Reference · Creative · Privacy / Security · Learning / Books · Automation / Scripts · **Learning Coding**
+- The 9 main tabs hold up to **100 repos each** (kept scannable). **Learning Coding** is the deep well — as many free, usable coding resources as GitHub offers (paid repos with *no* free tier are excluded; paid repos that offer a free demo/tier are kept and clearly tagged).
 - Each tool shows: **name, link, stars, tier, language, license, and a plain-English description of what it does.**
 - **Instant search** — type "game", "notes", "encryption" and filter live.
 - **Category buttons** for one-click browsing.
@@ -25,7 +26,8 @@ Once enabled: **https://idestolen.github.io/git-what/**
 | License | Tier shown |
 |---------|------------|
 | MIT, Apache, GPL, BSD, etc. (OSI) | `Free / Open-Source` |
-| Proprietary / commercial | `Paid / Commercial` |
+| Proprietary / commercial, no free option | `Paid / Commercial` |
+| Paid but offers a free demo/tier | `Paid / Commercial (free tier)` |
 | None / unclear | `Unknown / Check License` |
 
 > Note: the scraper respects GitHub's rate limits. Run it with an authenticated token (env `GITHUB_TOKEN`) for higher limits. Human curation is the soul of this project — see Contributing.
