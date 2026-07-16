@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Git What? &mdash; Find free tools, don't reinvent the wheel</title>
+  <link rel="stylesheet" href="assets/style.css" />
+</head>
+<body>
+  <header class="hero">
+    <h1>Git&nbsp;What?</h1>
+    <p class="tagline">A phone-book for GitHub. Find free, open-source tools by what they <em>do</em> &mdash; so you never reinvent the wheel.</p>
+    <div class="search-wrap">
+      <input id="search" type="search" placeholder="Search tools, e.g. 'game', 'python', 'notes', 'encryption'..." autocomplete="off" />
+      <button id="clearBtn" title="Clear search">&#10005;</button>
+    </div>
+    <div id="stats" class="stats"></div>
+  </header>
+
+  <nav id="categories" class="cats" aria-label="Categories"></nav>
+
+  <main>
+    <div id="results" class="results"></div>
+    <p id="empty" class="empty" hidden>No tools match that search yet. Try another word, or <a href="https://github.com/iDeStolen/git-what/blob/main/CONTRIBUTING.md">add one yourself</a>.</p>
+  </main>
+
+  <footer>
+    <p>Git What? is a community directory. Every entry links to its real GitHub repo. Star the repo, suggest tools, and help others find what they need.</p>
+    <p><a href="https://github.com/iDeStolen/git-what">github.com/iDeStolen/git-what</a> &middot; Licensed MIT.</p>
+  </footer>
+
+  <script src="assets/app.js"></script>
+</body>
+</html>
