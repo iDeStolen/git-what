@@ -37,16 +37,22 @@
   // source is our own repos.json (trusted, repo-authored). Safe by construction.
   function card(repo) {
     var tClass = tierClass(repo.tier);
+    var curatedBadge = repo.curated
+      ? '<span class="badge curated">&#9733; Curated</span>' : "";
     var lang = repo.language
       ? '<span class="badge lang">' + esc(repo.language) + "</span>" : "";
     var lic = repo.license && repo.license !== "None"
       ? '<span class="badge lang">' + esc(repo.license) + "</span>" : "";
+    var why = repo.why
+      ? '<p class="why">' + esc(repo.why) + "</p>" : "";
     return (
-      '<article class="card">' +
+      '<article class="card' + (repo.curated ? ' curated-card' : '') + '">' +
         "<h3><a href=\"" + esc(repo.url) + "\" target=\"_blank\" rel=\"noopener\">" +
           esc(repo.name) + "</a></h3>" +
         '<p class="desc">' + esc(repo.description || "No description provided.") + "</p>" +
+        why +
         '<div class="meta">' +
+          curatedBadge +
           '<span class="badge ' + tClass + '">' + esc(repo.tier) + "</span>" +
           '<span class="badge stars">&#9733; ' + fmtStars(repo.stars) + "</span>" +
           lang + lic +
@@ -94,36 +100,56 @@
   }
 
   function init() {
-    fetch(DATA_URL, { cache: "no-store" })
-      .then(function (r) { return r.json(); })
-      .then(function (data) {
-        state.byCat = data.categories || {};
-        state.repos = [];
-        Object.keys(state.byCat).forEach(function (cat) {
-          (state.byCat[cat] || []).forEach(function (r) { state.repos.push(r); });
-        });
-        buildCats();
-        render();
-      })
-      .catch(function (e) {
-        els.results.innerHTML =
-          '<p class="empty">Could not load data/repos.json.<br>' +
-          "If you opened this file directly (file://), some browsers block local fetch. " +
-          'View it on GitHub Pages instead.</p>';
-        console.error(e);
+    // Load the scraped data AND the human-curated layer, then merge.
+    Promise.all([
+      fetch(DATA_URL, { cache: "no-store" }).then(function (r) { return r.json(); }),
+      fetch("data/curated.json", { cache: "no-store" })
+        .then(function (r) { return r.json(); })
+        .catch(function () { return { curated: [] }; }),  // curated is optional
+    ]).then(function (results) {
+      var data = results[0];
+      var curated = results[1].curated || [];
+      state.byCat = data.categories || {};
+      state.repos = [];
+
+      // Make sure every curated entry's category exists in byCat.
+      curated.forEach(function (c) {
+        if (!state.byCat[c.category]) state.byCat[c.category] = [];
       });
 
-    els.search.addEventListener("input", function () {
-      state.query = els.search.value;
+      // Seed scraped repos.
+      Object.keys(state.byCat).forEach(function (cat) {
+        (state.byCat[cat] || []).forEach(function (r) { state.repos.push(r); });
+      });
+
+      // Merge curated picks on top (flagged so the UI can badge them).
+      curated.forEach(function (c) {
+        var entry = Object.assign({}, c, { curated: true });
+        state.byCat[c.category].unshift(entry);
+        state.repos.push(entry);
+      });
+
+      buildCats();
       render();
-    });
-    els.clear.addEventListener("click", function () {
-      els.search.value = "";
-      state.query = "";
-      render();
-      els.search.focus();
+    }).catch(function (e) {
+      els.results.innerHTML =
+        '<p class="empty">Could not load data/repos.json.<br>' +
+        "If you opened this file directly (file://), some browsers block local fetch. " +
+        'View it on GitHub Pages instead.</p>';
+      console.error(e);
     });
   }
+
+  els.search.addEventListener("input", function () {
+    state.query = els.search.value;
+    render();
+  });
+  els.clear.addEventListener("click", function () {
+    els.search.value = "";
+    state.query = "";
+    render();
+    els.search.focus();
+  });
 
   document.addEventListener("DOMContentLoaded", init);
 })();
