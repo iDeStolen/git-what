@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://idestolen.github.io/git-what/sitemap.xml

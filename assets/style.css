@@ -162,6 +162,18 @@ main { max-width: 1000px; margin: 0 auto; padding: 0 1rem 3rem; }
 .empty { text-align: center; color: var(--muted); margin-top: 2rem; }
 .empty a { color: var(--accent); }
 
+.static-fallback {
+  margin: 2rem auto;
+  max-width: 720px;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.25rem 1.5rem;
+  color: var(--muted);
+}
+.static-fallback h2 { color: var(--text); margin-top: 0; }
+.static-fallback a { color: var(--accent); }
+
 footer {
   text-align: center;
   color: var(--muted);
